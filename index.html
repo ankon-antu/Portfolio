@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ankon Das, MSc student at NSTU, Bangladesh, researching antimicrobial resistance, microbial genomics and metagenomics." />
   <title>Ankon Das | Biotechnology &amp; Genetic Engineering Researcher</title>
 
   <!-- Google Fonts: Playfair Display (Academic Serif) & Inter (Crisp Sans-Serif) -->
@@ -136,7 +137,7 @@
     }
 
     @media print {
-      header, #dna-canvas-container, #edit-tips-btn, #contact-form-wrapper, #lightbox-modal, .no-print {
+      header, #dna-canvas-container, #contact-form-wrapper, #lightbox-modal, .no-print {
         display: none !important;
       }
       body {
@@ -178,6 +179,16 @@
           <a href="#publications" class="nav-link hover:text-sage-700 transition-colors">Publications &amp; Posters</a>
           <a href="#cv" class="nav-link hover:text-sage-700 transition-colors">CV</a>
           <a href="#contact" class="nav-link hover:text-sage-700 transition-colors">Contact</a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2 rounded-lg text-charcoal hover:bg-sage-100 transition-colors"
+          aria-label="Toggle Menu"
+        >
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
       </div>
     </div>
 
@@ -857,27 +868,12 @@
           </div>
 
           <div class="bg-white/80 border border-sage-200 rounded-2xl p-6">
-            <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
-              <i class="fa-solid fa-address-book text-sage-600"></i> Academic References
+            <h3 class="text-lg font-bold text-charcoal mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-address-book text-sage-600"></i> References
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div class="p-4 rounded-xl bg-paper border border-sage-200">
-                <div class="font-bold text-charcoal">Dr. Shipan Das Gupta</div>
-                <div class="text-xs text-sage-700 font-medium">Associate Professor, Dept. of BGE, NSTU</div>
-                <div class="text-xs text-charcoal/75 mt-2 space-y-0.5">
-                  <div><i class="fa-regular fa-envelope mr-1.5 text-sage-600"></i>shipan.bge@nstu.edu.bd</div>
-                  <div><i class="fa-solid fa-phone mr-1.5 text-sage-600"></i>+8801533746886</div>
-                </div>
-              </div>
-              <div class="p-4 rounded-xl bg-paper border border-sage-200">
-                <div class="font-bold text-charcoal">Dr. Md. Murad Hossain</div>
-                <div class="text-xs text-sage-700 font-medium">Associate Professor, Dept. of BGE, NSTU</div>
-                <div class="text-xs text-charcoal/75 mt-2 space-y-0.5">
-                  <div><i class="fa-regular fa-envelope mr-1.5 text-sage-600"></i>murad.bge@nstu.edu.bd</div>
-                  <div><i class="fa-solid fa-phone mr-1.5 text-sage-600"></i>+8801577237008</div>
-                </div>
-              </div>
-            </div>
+            <p class="text-sm text-charcoal/80">
+              References available on request.
+            </p>
           </div>
         </div>
       </div>
@@ -924,18 +920,6 @@
 
           <div class="p-4 rounded-xl bg-paper border border-sage-200 flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-lg bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-phone"></i>
-            </div>
-            <div>
-              <div class="text-xs uppercase tracking-wider text-sage-600 font-semibold">Mobile</div>
-              <a href="tel:+8801629551179" class="text-sm font-medium text-charcoal hover:text-sage-700">
-                +880 1629-551179
-              </a>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-paper border border-sage-200 flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-lg bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
               <i class="fa-solid fa-location-dot"></i>
             </div>
             <div>
@@ -945,10 +929,10 @@
           </div>
 
           <div class="flex flex-wrap gap-3 pt-2">
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage-700 text-paper text-sm font-medium hover:bg-sage-800 transition-colors flex items-center gap-2">
+            <a href="https://www.linkedin.com/in/ankon-das-626210204/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage-700 text-paper text-sm font-medium hover:bg-sage-800 transition-colors flex items-center gap-2">
               <i class="fa-brands fa-linkedin"></i> LinkedIn
             </a>
-            <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-paper border border-sage-400 text-sage-800 text-sm font-medium hover:bg-sage-100 transition-colors flex items-center gap-2">
+            <a href="https://scholar.google.com/citations?user=8MJ_ZZAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-paper border border-sage-400 text-sage-800 text-sm font-medium hover:bg-sage-100 transition-colors flex items-center gap-2">
               <i class="fa-solid fa-graduation-cap"></i> Google Scholar
             </a>
           </div>
@@ -1009,27 +993,6 @@
     </div>
   </footer>
 
-  <!-- ==================== EDIT TIPS MODAL ==================== -->
-  <div id="edit-tips-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
-    <div class="bg-paper border border-sage-300 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
-      <button id="close-edit-tips" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-sage-100 text-charcoal flex items-center justify-center" aria-label="Close Edit Tips">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="text-xl font-bold text-charcoal font-academic mb-3">How to Manage Images</h3>
-      <ul class="space-y-2.5 text-sm text-charcoal/85 list-disc pl-5 leading-relaxed">
-        <li>All images are linked from <code>images/</code> inside your GitHub repository root.</li>
-        <li>To add or remove a photo later, upload/delete it inside <code>images/</code> and update the matching <code>src</code> line in <code>index.html</code>.</li>
-        <li>Click any photo on the page to open it in full-screen lightbox view.</li>
-        <li>Click <strong>Download / Print CV</strong> to save a clean PDF copy.</li>
-      </ul>
-      <div class="mt-5 flex justify-end">
-        <button id="close-edit-tips-btn" type="button" class="px-5 py-2 rounded-xl bg-sage-700 text-paper text-sm font-medium hover:bg-sage-800 transition-colors">
-          Got it
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-charcoal/80 backdrop-blur-sm p-4">
     <div class="max-w-4xl w-full relative">
@@ -1089,27 +1052,6 @@
         mobileMenu.classList.add('hidden');
         mobileMenuIcon.className = 'fa-solid fa-bars text-xl';
       });
-    });
-
-    // Edit Tips Modal
-    const editModal = document.getElementById('edit-tips-modal');
-    const openEditTips = () => {
-      editModal.classList.remove('hidden');
-      editModal.classList.add('flex');
-    };
-    const closeEditTips = () => {
-      editModal.classList.add('hidden');
-      editModal.classList.remove('flex');
-    };
-    document.getElementById('edit-tips-btn').addEventListener('click', openEditTips);
-    document.getElementById('edit-tips-btn-mobile').addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      openEditTips();
-    });
-    document.getElementById('close-edit-tips').addEventListener('click', closeEditTips);
-    document.getElementById('close-edit-tips-btn').addEventListener('click', closeEditTips);
-    editModal.addEventListener('click', (e) => {
-      if (e.target === editModal) closeEditTips();
     });
 
     // Accordions
