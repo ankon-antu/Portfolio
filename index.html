@@ -25,36 +25,25 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
   />
 
-  <!-- =========================================================================
-       QUICK EDITING GUIDE FOR ANKON DAS:
-       1. IMAGES: Search for "[Replace with" in this file. Swap the dashed-border
-          placeholder <div> with: <img src="your-image-url.jpg" alt="..." class="w-full h-full object-cover rounded-xl" />
-       2. LINKS: Search for "https://www.linkedin.com" and "https://scholar.google.com"
-          to replace placeholder profile links with your exact URLs.
-       3. TEXT & CV: All sections (Home, About, Research, Publications, CV, Contact)
-          are clearly commented below for easy updates.
-       4. COLORS: Custom palette is defined in the tailwind.config block right below.
-       ========================================================================= -->
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#F7F8F4',      // Primary off-white background
+            paper: '#F7F8F4',
             sage: {
               50: '#F0F4F1',
               100: '#E2EBE5',
               200: '#C8D8CE',
-              300: '#A8BDB0',      // Requested muted sage accent
+              300: '#A8BDB0',
               400: '#8BA495',
-              500: '#6E8878',      // High-contrast sage
+              500: '#6E8878',
               600: '#587062',
-              700: '#4A6154',      // Deep academic sage
+              700: '#4A6154',
               800: '#37493F',
               900: '#25312A',
             },
-            charcoal: '#1F2924',   // Body text
+            charcoal: '#1F2924',
           },
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -66,7 +55,6 @@
   </script>
 
   <style>
-    /* Base Typography & Theme */
     body {
       background-color: #F7F8F4;
       color: #1F2924;
@@ -78,7 +66,6 @@
       font-family: 'Playfair Display', Georgia, serif;
     }
 
-    /* 3D Hero Canvas */
     #dna-canvas-container {
       position: absolute;
       inset: 0;
@@ -93,7 +80,6 @@
       height: 100%;
     }
 
-    /* Subtle 3D Tilt Card Effect */
     .tilt-card {
       transform-style: preserve-3d;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -105,25 +91,15 @@
       border-color: #8BA495;
     }
 
-    /* Editable Placeholder Styling */
-    .edit-placeholder {
-      background: repeating-linear-gradient(
-        -45deg,
-        #F0F4F1,
-        #F0F4F1 10px,
-        #E7EFEA 10px,
-        #E7EFEA 20px
-      );
-      border: 2px dashed #6E8878;
-      transition: all 0.25s ease;
+    .portfolio-img {
+      cursor: zoom-in;
+      transition: transform 0.3s ease, filter 0.3s ease;
     }
 
-    .edit-placeholder:hover {
-      border-color: #4A6154;
-      background: #E2EBE5;
+    .portfolio-img:hover {
+      transform: scale(1.015);
     }
 
-    /* Subtle Section Reveal Animation */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
@@ -135,7 +111,6 @@
       transform: translateY(0);
     }
 
-    /* Navigation active state */
     .nav-link.active {
       color: #4A6154;
       font-weight: 600;
@@ -160,9 +135,8 @@
       width: 100%;
     }
 
-    /* Print Styling for Clean CV Download */
     @media print {
-      header, #dna-canvas-container, #edit-tips-btn, #contact-form-wrapper, .no-print {
+      header, #dna-canvas-container, #edit-tips-btn, #contact-form-wrapper, #lightbox-modal, .no-print {
         display: none !important;
       }
       body {
@@ -187,7 +161,6 @@
   <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md border-b border-sage-300/50 transition-shadow duration-300" id="navbar">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20">
-        <!-- Brand / Name -->
         <a href="#home" class="flex items-center gap-3 group">
           <div class="w-9 h-9 rounded-lg bg-sage-700 text-paper flex items-center justify-center font-academic font-bold text-lg shadow-sm group-hover:bg-sage-800 transition-colors">
             A
@@ -198,7 +171,6 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/80">
           <a href="#home" class="nav-link hover:text-sage-700 transition-colors">Home</a>
           <a href="#about" class="nav-link hover:text-sage-700 transition-colors">About</a>
@@ -210,13 +182,11 @@
             id="edit-tips-btn"
             type="button"
             class="ml-2 px-3 py-1.5 rounded-full text-xs font-medium border border-sage-400 text-sage-700 hover:bg-sage-100 transition-colors flex items-center gap-1.5"
-            title="How to edit this portfolio"
           >
             <i class="fa-regular fa-pen-to-square"></i> Edit Tips
           </button>
         </nav>
 
-        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
           type="button"
@@ -228,7 +198,6 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-paper border-t border-sage-200 px-4 py-4 space-y-2 shadow-lg">
       <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-sage-100 text-charcoal">Home</a>
       <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-sage-100 text-charcoal">About</a>
@@ -241,19 +210,17 @@
         type="button"
         class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-sage-700 bg-sage-100 hover:bg-sage-200 transition-colors"
       >
-        <i class="fa-regular fa-pen-to-square mr-2"></i> Edit Tips (How to Customize)
+        <i class="fa-regular fa-pen-to-square mr-2"></i> Edit Tips
       </button>
     </div>
   </header>
 
   <!-- ==================== 1. HOME / HERO SECTION ==================== -->
   <section id="home" class="relative overflow-hidden border-b border-sage-300/40">
-    <!-- Three.js 3D Interactive DNA Helix & Molecular Network -->
     <div id="dna-canvas-container" aria-hidden="true"></div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 md:pt-24 md:pb-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Hero Text -->
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100/90 border border-sage-300 text-sage-700 text-xs font-semibold tracking-wide uppercase">
             <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
@@ -277,50 +244,38 @@
             between poultry environments and human communities.
           </p>
 
-          <!-- Quick CTAs -->
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href="#research"
-              class="px-6 py-3 rounded-xl bg-sage-700 text-paper font-medium text-sm shadow-sm hover:bg-sage-800 hover:shadow transition-all flex items-center gap-2"
-            >
+            <a href="#research" class="px-6 py-3 rounded-xl bg-sage-700 text-paper font-medium text-sm shadow-sm hover:bg-sage-800 transition-all flex items-center gap-2">
               <i class="fa-solid fa-dna"></i> Explore Research
             </a>
-            <a
-              href="#cv"
-              class="px-6 py-3 rounded-xl bg-paper/90 border border-sage-400 text-sage-700 font-medium text-sm hover:bg-sage-100 transition-all flex items-center gap-2"
-            >
+            <a href="#cv" class="px-6 py-3 rounded-xl bg-paper/90 border border-sage-400 text-sage-700 font-medium text-sm hover:bg-sage-100 transition-all flex items-center gap-2">
               <i class="fa-regular fa-file-lines"></i> View CV
             </a>
-            <a
-              href="#contact"
-              class="px-6 py-3 rounded-xl bg-transparent border border-sage-300 text-charcoal/80 font-medium text-sm hover:border-sage-600 hover:text-sage-800 transition-all flex items-center gap-2"
-            >
+            <a href="#contact" class="px-6 py-3 rounded-xl bg-transparent border border-sage-300 text-charcoal/80 font-medium text-sm hover:border-sage-600 hover:text-sage-800 transition-all flex items-center gap-2">
               <i class="fa-regular fa-envelope"></i> Contact Me
             </a>
           </div>
         </div>
 
-        <!-- Editable Hero Headshot Placeholder -->
+        <!-- Hero Headshot -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="w-full max-w-xs sm:max-w-sm">
-            <!-- REPLACE THIS DIV WITH YOUR HEADSHOT <img> WHEN READY -->
-            <div class="edit-placeholder tilt-card aspect-[4/5] rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-sm">
-              <div class="w-16 h-16 rounded-full bg-sage-200/80 text-sage-700 flex items-center justify-center mb-4">
-                <i class="fa-regular fa-user text-2xl"></i>
-              </div>
-              <p class="font-academic font-semibold text-sage-800 text-lg">[Replace with Your Headshot]</p>
-              <p class="text-xs text-sage-600 mt-2 max-w-[200px] leading-relaxed">
-                Recommended ratio: 4:5 portrait. Replace this placeholder in the HTML with your photo URL.
-              </p>
-            </div>
-            <p class="text-center text-xs text-sage-600 mt-3 italic">
-              Hint: Move your mouse across the screen to interact with the 3D DNA helix.
-            </p>
+            <figure class="tilt-card rounded-2xl overflow-hidden border border-sage-300/70 bg-white shadow-sm">
+              <img
+                src="images/Ankon_Das.jpg.jpeg"
+                alt="Ankon Das Portrait"
+                class="portfolio-img w-full aspect-[4/5] object-cover object-top"
+                onerror="this.replaceWith(createImgFallback('Ankon_Das.jpg.jpeg'))"
+              />
+              <figcaption class="px-4 py-2.5 text-xs text-sage-700 bg-paper/90 border-t border-sage-200 text-center">
+                Ankon Das · MSc Researcher, Dept. of BGE, NSTU
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
 
-      <!-- Subtle Stats Strip -->
+      <!-- Stats Strip -->
       <div class="mt-14 pt-8 border-t border-sage-300/60">
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
           <div class="bg-paper/80 backdrop-blur-sm border border-sage-200 rounded-xl p-4">
@@ -358,7 +313,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <!-- Academic Journey Narrative -->
         <div class="lg:col-span-7 space-y-5 text-charcoal/85 leading-relaxed reveal">
           <p>
             My research is driven by a fundamental question: <em class="text-sage-800 font-medium">how do organisms adapt to the selective pressures placed on them, and how can genomics explain that evolutionary change?</em> Growing up in a setting where antibiotics can be obtained without a prescription, I have spent nearly four years investigating how resistant bacteria and resistance genes move between poultry environments and human communities.
@@ -370,7 +324,6 @@
             Whether optimizing a stubborn colony PCR, debugging a pangenome analysis against underlying biology, or combining wet-lab assays with whole-genome sequencing and structural bioinformatics, I aim to bridge genomic surveillance with practical strategies to overcome antimicrobial resistance.
           </p>
 
-          <!-- Leadership & Teaching -->
           <div class="pt-6">
             <h3 class="text-xl font-bold text-charcoal mb-4">Leadership &amp; Teaching</h3>
             <div class="space-y-3">
@@ -399,43 +352,83 @@
           </div>
         </div>
 
-        <!-- Lab / Fieldwork Photo Placeholder -->
         <div class="lg:col-span-5 space-y-6 reveal">
-          <!-- REPLACE THIS DIV WITH YOUR LAB OR CAMPUS PHOTO <img> -->
-          <div class="edit-placeholder tilt-card aspect-[4/3] rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-            <i class="fa-solid fa-microscope text-3xl text-sage-600 mb-3"></i>
-            <p class="font-academic font-semibold text-sage-800 text-base">[Replace with Lab / Fieldwork Photo]</p>
-            <p class="text-xs text-sage-600 mt-1.5 max-w-[230px]">
-              Ideal for a photo at the bench, NSTU campus, or conference presentation (4:3 landscape).
-            </p>
-          </div>
+          <figure class="tilt-card rounded-2xl overflow-hidden border border-sage-200 bg-white">
+            <img
+              src="images/Working.jpg"
+              alt="Working in biosafety cabinet at NSTU"
+              class="portfolio-img w-full aspect-[4/3] object-cover"
+              onerror="this.replaceWith(createImgFallback('Working.jpg'))"
+            />
+            <figcaption class="px-4 py-2.5 text-xs text-sage-700 bg-paper border-t border-sage-200">
+              Sterile microbiology &amp; culture work in the biosafety cabinet
+            </figcaption>
+          </figure>
 
-          <!-- Research Interests Cards -->
           <div>
             <h3 class="text-xl font-bold text-charcoal mb-3">Core Research Interests</h3>
             <div class="grid grid-cols-1 gap-2.5">
-              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3 hover:border-sage-400 transition-colors">
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3">
                 <span class="w-2 h-2 rounded-full bg-sage-600 shrink-0"></span>
                 Antimicrobial Resistance (AMR) &amp; One Health Surveillance
               </div>
-              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3 hover:border-sage-400 transition-colors">
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3">
                 <span class="w-2 h-2 rounded-full bg-sage-600 shrink-0"></span>
                 Whole-Genome Sequencing &amp; Comparative Genomics
               </div>
-              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3 hover:border-sage-400 transition-colors">
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3">
                 <span class="w-2 h-2 rounded-full bg-sage-600 shrink-0"></span>
                 16S rRNA Metagenomics &amp; Gut Microbiome
               </div>
-              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3 hover:border-sage-400 transition-colors">
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3">
                 <span class="w-2 h-2 rounded-full bg-sage-600 shrink-0"></span>
                 Structural Bioinformatics &amp; Natural Product Screening
               </div>
-              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-sm text-charcoal flex items-center gap-3 hover:border-sage-400 transition-colors">
-                <span class="w-2 h-2 rounded-full bg-sage-600 shrink-0"></span>
-                Molecular Evolution &amp; Host–Microbe Interactions
-              </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Academic Moments, Mentorship & Leadership Gallery -->
+      <div class="mt-14 reveal">
+        <h3 class="text-xl font-bold text-charcoal mb-5">Lab Milestones, Mentorship &amp; Leadership</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/Ankon%20went%20for%20NST%20Fellowship%20Viva.jpg" alt="NST Fellowship Viva" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('Ankon went for NST Fellowship Viva.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">NST Fellowship Viva appearance</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/Journal_Presentation_Day.jpg" alt="Journal Presentation Day" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('Journal_Presentation_Day.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">Journal paper presentation at NSTU</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/NYBB-NSTU-Chapter.jpg" alt="NYBB NSTU Student Chapter 2026-27" class="portfolio-img w-full h-56 object-cover" onerror="this.replaceWith(createImgFallback('NYBB-NSTU-Chapter.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">NYBB NSTU Student Chapter (2026–27) Executive Committee</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/With%20Dr.%20Adnan%20Mannan%20in%206th%20GNOBB%20Conference.jpg" alt="With Dr. Adnan Mannan at 6th GNOBB Conference" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('With Dr. Adnan Mannan in 6th GNOBB Conference.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">With Dr. Adnan Mannan at 6th GNOBB Conference</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/With%20Dr.%20Md.%20Mafizul%20Islam%20in%206th%20GNOBB%20Conference.jpg" alt="With Dr. Md. Mafizul Islam at 6th GNOBB Conference" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('With Dr. Md. Mafizul Islam in 6th GNOBB Conference.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">With Dr. Md. Mafizul Islam at 6th GNOBB Conference</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/Pro-VC_of_two_universities_visited_our_stalls_in_competition.jpg" alt="Academic visitors at competition stall" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('Pro-VC_of_two_universities_visited_our_stalls_in_competition.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">Academic visitors at our research stall</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/Presented_Our_Model_in_Competition.jpg" alt="Science competition presentation" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('Presented_Our_Model_in_Competition.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">Regional science competition presentation</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/During_the_training_of_SDSPAGE_Molecular_Cloning.jpg" alt="NSTU BGE Department and training group" class="portfolio-img w-full h-56 object-cover" onerror="this.replaceWith(createImgFallback('During_the_training_of_SDSPAGE_Molecular_Cloning.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">Dept. of BGE, NSTU &amp; SDS-PAGE / cloning training cohort</figcaption>
+          </figure>
+          <figure class="tilt-card rounded-xl overflow-hidden border border-sage-200 bg-white">
+            <img src="images/Era-my%20collegue%20since%202022.jpg" alt="With Saida Jahan Era at 6th IYC 2026" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('Era-my collegue since 2022.jpg'))" />
+            <figcaption class="p-3 text-xs text-charcoal/80">With research colleague Saida Jahan Era at IYC 2026</figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -448,13 +441,13 @@
         <span class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Research Portfolio</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-charcoal mt-2">Research Projects</h2>
         <p class="text-sm text-charcoal/70 mt-3">
-          Click any project card to expand full methodologies, tools, and findings.
+          Click any project card to expand full methodologies, tools, and findings. Click images to enlarge.
         </p>
         <div class="w-16 h-1 bg-sage-300 rounded-full mt-4"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- MS Thesis (Ongoing) -->
+        <!-- MS Thesis -->
         <article class="tilt-card bg-white/80 border border-sage-200 rounded-2xl p-6 flex flex-col justify-between reveal md:col-span-2">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -470,11 +463,15 @@
             <p class="text-sm text-charcoal/80 mt-3 leading-relaxed">
               Investigating the transmission of antimicrobial resistance genes from poultry environments to poultry-associated humans by pairing V3–V4 16S rRNA metagenomic sequencing with classical culture-based susceptibility testing of human stool samples.
             </p>
-
-            <!-- Editable Figure Placeholder -->
-            <div class="edit-placeholder rounded-xl p-4 mt-4 flex items-center justify-center gap-3 text-center">
-              <i class="fa-solid fa-chart-area text-sage-600"></i>
-              <span class="text-xs font-medium text-sage-800">[Replace with Research Figure / Workflow Thumbnail]</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <figure class="rounded-xl overflow-hidden border border-sage-200 bg-paper">
+                <img src="images/Ankon%20and%20Era%20working%20together.jpg" alt="Collaborative bench work in biosafety cabinet" class="portfolio-img w-full h-56 object-cover" onerror="this.replaceWith(createImgFallback('Ankon and Era working together.jpg'))" />
+                <figcaption class="px-3 py-2 text-xs text-charcoal/75">Collaborative isolate handling &amp; screening</figcaption>
+              </figure>
+              <figure class="rounded-xl overflow-hidden border border-sage-200 bg-paper">
+                <img src="images/During_analysis_of_Cytotoxicity_Test_in_NSTU.jpg" alt="Cytotoxicity and microscopy analysis at NSTU" class="portfolio-img w-full h-56 object-cover" onerror="this.replaceWith(createImgFallback('During_analysis_of_Cytotoxicity_Test_in_NSTU.jpg'))" />
+                <figcaption class="px-3 py-2 text-xs text-charcoal/75">Microscopy &amp; cytotoxicity assay analysis at NSTU</figcaption>
+              </figure>
             </div>
           </div>
 
@@ -484,13 +481,7 @@
               <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
             </button>
             <div class="accordion-content hidden mt-3 text-sm text-charcoal/80 space-y-2">
-              <p><strong>Responsibilities:</strong> Sample collection, DNA extraction, V3–V4 amplicon sequencing, taxonomic and alpha/beta-diversity analysis in Linux and R, selective culture, biochemical identification, CLSI-based disk diffusion, and PCR-based AMR gene identification.</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[11px] font-medium">16S rRNA Metagenomics</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[11px] font-medium">CLSI Disk Diffusion</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[11px] font-medium">PCR AMR Profiling</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[11px] font-medium">Linux &amp; R</span>
-              </div>
+              <p>Sample collection, DNA extraction, V3–V4 amplicon sequencing, taxonomic and alpha/beta-diversity analysis in Linux and R, selective culture, biochemical identification, CLSI-based disk diffusion, and PCR-based AMR gene identification.</p>
             </div>
           </div>
         </article>
@@ -508,18 +499,18 @@
             <p class="text-sm text-charcoal/80 mt-2.5 leading-relaxed">
               Integrated phenotypic and whole-genome analyses revealing public health risks, co-occurring resistance, virulence, and plasmid-associated genes in poultry-derived <em>P. mirabilis</em> in Noakhali.
             </p>
-            <div class="edit-placeholder rounded-xl p-3 mt-4 text-center text-[11px] font-medium text-sage-800">
-              [Replace with Research Figure / Genome Map]
-            </div>
+            <figure class="rounded-xl overflow-hidden border border-sage-200 bg-paper mt-4">
+              <img src="images/Ankon%20Das%20GNOBB%20Poster.jpg" alt="Proteus mirabilis WGS poster" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('Ankon Das GNOBB Poster.jpg'))" />
+              <figcaption class="px-3 py-2 text-xs text-charcoal/75">WGS &amp; pangenome characterization poster</figcaption>
+            </figure>
           </div>
-
           <div class="mt-4 pt-4 border-t border-sage-200">
             <button type="button" class="accordion-btn text-xs font-semibold text-sage-700 hover:text-sage-900 flex items-center gap-2" aria-expanded="false">
               <span>View Methods &amp; Tools</span>
               <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
             </button>
-            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80 space-y-2">
-              <p>Bacterial isolation, identification, resistance profiling, DNA extraction, colony PCR, Sanger sequencing, WGS assembly, annotation, read mapping, phylogenetic analysis, and plasmid/AMR/virulence gene identification.</p>
+            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80">
+              Bacterial isolation, resistance profiling, DNA extraction, colony PCR, Sanger sequencing, WGS assembly, annotation, read mapping, phylogenetics, and plasmid/AMR/virulence profiling.
             </div>
           </div>
         </article>
@@ -537,18 +528,18 @@
             <p class="text-sm text-charcoal/80 mt-2.5 leading-relaxed">
               Combined experimental and <em>in silico</em> study evaluating heavy-metal resistance screening, MIC determination, and synthetic dye decolorization potential in poultry-derived <em>K. pneumoniae</em>.
             </p>
-            <div class="edit-placeholder rounded-xl p-3 mt-4 text-center text-[11px] font-medium text-sage-800">
-              [Replace with Research Figure / Docking Visual]
-            </div>
+            <figure class="rounded-xl overflow-hidden border border-sage-200 bg-paper mt-4">
+              <img src="images/Dye_Degradation.jpg" alt="Dye degradation assay with K. pneumoniae" class="portfolio-img w-full h-56 object-contain bg-white" onerror="this.replaceWith(createImgFallback('Dye_Degradation.jpg'))" />
+              <figcaption class="px-3 py-2 text-xs text-charcoal/75">Decolorization assays vs. control strains</figcaption>
+            </figure>
           </div>
-
           <div class="mt-4 pt-4 border-t border-sage-200">
             <button type="button" class="accordion-btn text-xs font-semibold text-sage-700 hover:text-sage-900 flex items-center gap-2" aria-expanded="false">
               <span>View Methods &amp; Tools</span>
               <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
             </button>
-            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80 space-y-2">
-              <p>Heavy-metal resistance screening, MIC determination, dye decolorization assays, genomic analysis of resistance/degradation genes, protein structure modeling, active-site prediction, and molecular docking.</p>
+            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80">
+              Heavy-metal resistance screening, MIC determination, dye decolorization assays, genomic analysis, protein modeling, active-site prediction, and molecular docking.
             </div>
           </div>
         </article>
@@ -566,18 +557,18 @@
             <p class="text-sm text-charcoal/80 mt-2.5 leading-relaxed">
               Identifying potential antibacterial agents using phytochemical profiling, cytotoxicity assessment, and <em>in silico</em> docking—discovering a compound capable of restoring antibiotic susceptibility.
             </p>
-            <div class="edit-placeholder rounded-xl p-3 mt-4 text-center text-[11px] font-medium text-sage-800">
-              [Replace with Research Figure / GC-MS or MD Plot]
-            </div>
+            <figure class="rounded-xl overflow-hidden border border-sage-200 bg-paper mt-4">
+              <img src="images/Ammania_baccifera.jpg" alt="Ammania baccifera plant specimen" class="portfolio-img w-full h-56 object-cover" onerror="this.replaceWith(createImgFallback('Ammania_baccifera.jpg'))" />
+              <figcaption class="px-3 py-2 text-xs text-charcoal/75">Field specimen of <em>Ammania baccifera</em></figcaption>
+            </figure>
           </div>
-
           <div class="mt-4 pt-4 border-t border-sage-200">
             <button type="button" class="accordion-btn text-xs font-semibold text-sage-700 hover:text-sage-900 flex items-center gap-2" aria-expanded="false">
               <span>View Methods &amp; Tools</span>
               <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
             </button>
-            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80 space-y-2">
-              <p>Methanolic plant extraction, GC-MS analysis, MDR profiling, antibacterial assays (disc diffusion, MIC, OD600), brine shrimp lethality cytotoxicity assay, molecular docking, and molecular dynamics (MD) simulation.</p>
+            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80">
+              Methanolic extraction, GC-MS analysis, MDR profiling, disc diffusion, MIC, OD600, brine shrimp lethality assay, molecular docking, and MD simulation.
             </div>
           </div>
         </article>
@@ -595,18 +586,18 @@
             <p class="text-sm text-charcoal/80 mt-2.5 leading-relaxed">
               Assessing the risk of transmission to humans and characterizing antimicrobial resistance and virulence genes in two novel draft genomes sequenced from poultry in Noakhali, Bangladesh.
             </p>
-            <div class="edit-placeholder rounded-xl p-3 mt-4 text-center text-[11px] font-medium text-sage-800">
-              [Replace with Research Figure / Phylogenetic Tree]
-            </div>
+            <figure class="rounded-xl overflow-hidden border border-sage-200 bg-paper mt-4">
+              <img src="images/Our%20Work.jpg" alt="NSTU poultry AMR research showcase" class="portfolio-img w-full h-56 object-cover object-top" onerror="this.replaceWith(createImgFallback('Our Work.jpg'))" />
+              <figcaption class="px-3 py-2 text-xs text-charcoal/75">Public health &amp; AMR surveillance outreach</figcaption>
+            </figure>
           </div>
-
           <div class="mt-4 pt-4 border-t border-sage-200">
             <button type="button" class="accordion-btn text-xs font-semibold text-sage-700 hover:text-sage-900 flex items-center gap-2" aria-expanded="false">
               <span>View Methods &amp; Tools</span>
               <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
             </button>
-            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80 space-y-2">
-              <p>Bacterial isolation, identification, biochemical characterization, whole-genome sequencing (WGS) analysis, genome assembly/annotation, comparative genomics, and AMR/virulence gene detection. Draft sequences submitted to NCBI.</p>
+            <div class="accordion-content hidden mt-3 text-sm text-charcoal/80">
+              Bacterial isolation, biochemical characterization, WGS assembly/annotation, comparative genomics, and AMR/virulence profiling. Draft genomes submitted to NCBI.
             </div>
           </div>
         </article>
@@ -614,22 +605,21 @@
     </div>
   </section>
 
-  <!-- ==================== 4. PUBLICATIONS & POSTERS ==================== -->
+  <!-- ==================== 4. PUBLICATIONS, POSTERS & MEDIA ==================== -->
   <section id="publications" class="py-16 md:py-24 border-b border-sage-300/40 bg-white/40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-12 reveal">
         <span class="text-xs uppercase tracking-[0.2em] text-sage-600 font-semibold">Scholarly Output</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-charcoal mt-2">Publications &amp; Posters</h2>
+        <h2 class="text-3xl sm:text-4xl font-bold text-charcoal mt-2">Publications, Posters &amp; Media</h2>
         <div class="w-16 h-1 bg-sage-300 rounded-full mt-4"></div>
       </div>
 
-      <!-- Manuscripts Under Review -->
       <div class="mb-14 reveal">
         <h3 class="text-xl font-bold text-charcoal mb-6 flex items-center gap-2.5">
           <i class="fa-solid fa-book-open text-sage-600"></i> Manuscripts Under Review
         </h3>
         <div class="space-y-4">
-          <div class="bg-paper border border-sage-200 rounded-xl p-5 hover:border-sage-400 transition-colors">
+          <div class="bg-paper border border-sage-200 rounded-xl p-5">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-700 text-paper">1st Author</span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-100 text-sage-800 border border-sage-300">Journal of Global Antimicrobial Resistance</span>
@@ -639,7 +629,7 @@
             </p>
           </div>
 
-          <div class="bg-paper border border-sage-200 rounded-xl p-5 hover:border-sage-400 transition-colors">
+          <div class="bg-paper border border-sage-200 rounded-xl p-5">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-200 text-sage-900">Co-Author</span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-100 text-sage-800 border border-sage-300">PLOS ONE</span>
@@ -649,7 +639,7 @@
             </p>
           </div>
 
-          <div class="bg-paper border border-sage-200 rounded-xl p-5 hover:border-sage-400 transition-colors">
+          <div class="bg-paper border border-sage-200 rounded-xl p-5">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-200 text-sage-900">Co-Author</span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-100 text-sage-800 border border-sage-300">American Journal of Reproductive Immunology</span>
@@ -661,40 +651,51 @@
         </div>
       </div>
 
-      <!-- Conference Posters & Presentations -->
       <div class="reveal">
         <h3 class="text-xl font-bold text-charcoal mb-6 flex items-center gap-2.5">
-          <i class="fa-solid fa-chalkboard text-sage-600"></i> Conference Posters &amp; Presentations
+          <i class="fa-solid fa-chalkboard text-sage-600"></i> Conference Posters, Press &amp; Sessions
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="tilt-card bg-paper border border-sage-200 rounded-2xl p-4 flex flex-col">
-            <div class="edit-placeholder aspect-[4/3] rounded-xl flex flex-col items-center justify-center p-4 text-center mb-4">
-              <i class="fa-regular fa-image text-2xl text-sage-600 mb-2"></i>
-              <span class="text-xs font-medium text-sage-800">[Replace with Poster Thumbnail]</span>
-            </div>
-            <span class="text-xs font-semibold text-sage-700">Poster Presenter · April 25, 2026</span>
-            <h4 class="font-bold text-charcoal text-sm mt-1">6th International Young Biotechnologist Congress 2026 (IYC 2026)</h4>
-            <p class="text-xs text-charcoal/70 mt-1.5">Organized by NYBB in association with the National Institute of Biotechnology &amp; BGI, China.</p>
+            <img src="images/Ammania_baccifera_Poster.jpg" alt="Ammania baccifera Poster" class="portfolio-img w-full h-52 object-cover object-top rounded-xl mb-3" onerror="this.replaceWith(createImgFallback('Ammania_baccifera_Poster.jpg'))" />
+            <span class="text-xs font-semibold text-sage-700">Poster · Phytochemicals &amp; MDR</span>
+            <h4 class="font-bold text-charcoal text-sm mt-1">Antibacterial Agents from <em>Ammania baccifera</em></h4>
           </div>
 
           <div class="tilt-card bg-paper border border-sage-200 rounded-2xl p-4 flex flex-col">
-            <div class="edit-placeholder aspect-[4/3] rounded-xl flex flex-col items-center justify-center p-4 text-center mb-4">
-              <i class="fa-regular fa-image text-2xl text-sage-600 mb-2"></i>
-              <span class="text-xs font-medium text-sage-800">[Replace with Poster Thumbnail]</span>
-            </div>
-            <span class="text-xs font-semibold text-sage-700">Poster Presenter · Sept 26–27, 2025</span>
-            <h4 class="font-bold text-charcoal text-sm mt-1">6th International Conference on Biotechnology in Health and Agriculture</h4>
-            <p class="text-xs text-charcoal/70 mt-1.5">Organized by GNOBB (Global Network of Bangladeshi Biotechnologists).</p>
+            <img src="images/Ankon%20Das%20GNOBB%20Poster.jpg" alt="Proteus mirabilis GNOBB Poster" class="portfolio-img w-full h-52 object-cover object-top rounded-xl mb-3" onerror="this.replaceWith(createImgFallback('Ankon Das GNOBB Poster.jpg'))" />
+            <span class="text-xs font-semibold text-sage-700">Poster · 6th GNOBB Conference</span>
+            <h4 class="font-bold text-charcoal text-sm mt-1">WGS of MDR <em>Proteus mirabilis</em></h4>
           </div>
 
           <div class="tilt-card bg-paper border border-sage-200 rounded-2xl p-4 flex flex-col">
-            <div class="edit-placeholder aspect-[4/3] rounded-xl flex flex-col items-center justify-center p-4 text-center mb-4">
-              <i class="fa-regular fa-image text-2xl text-sage-600 mb-2"></i>
-              <span class="text-xs font-medium text-sage-800">[Replace with Event Photo]</span>
-            </div>
-            <span class="text-xs font-semibold text-sage-700">Participant · Oct 16, 2022</span>
-            <h4 class="font-bold text-charcoal text-sm mt-1">National Seminar on Biotechnology for SDGs–2022</h4>
-            <p class="text-xs text-charcoal/70 mt-1.5">Organized by Dept. of Genetic Engineering &amp; Biotechnology, Jagannath University.</p>
+            <img src="images/News%20of%20Us%20in%20a%20Newspaper.jpg" alt="Newspaper coverage of NSTU AMR research" class="portfolio-img w-full h-52 object-cover object-top rounded-xl mb-3" onerror="this.replaceWith(createImgFallback('News of Us in a Newspaper.jpg'))" />
+            <span class="text-xs font-semibold text-sage-700">Press Coverage · Poultry AMR</span>
+            <h4 class="font-bold text-charcoal text-sm mt-1">Newspaper Feature on NSTU Resistance Study</h4>
+          </div>
+
+          <div class="tilt-card bg-paper border border-sage-200 rounded-2xl p-4 flex flex-col">
+            <img src="images/Ankon_During_6th_GNOBB_Conference.jpg" alt="Presenting poster at 6th GNOBB Conference" class="portfolio-img w-full h-52 object-cover object-top rounded-xl mb-3" onerror="this.replaceWith(createImgFallback('Ankon_During_6th_GNOBB_Conference.jpg'))" />
+            <span class="text-xs font-semibold text-sage-700">Poster Presenter · Sept 2025</span>
+            <h4 class="font-bold text-charcoal text-sm mt-1">6th GNOBB Conference Showcase</h4>
+          </div>
+
+          <div class="tilt-card bg-paper border border-sage-200 rounded-2xl p-4 flex flex-col">
+            <img src="images/Us%20in%206th%20GNOBB%20Conference.jpg" alt="Research team at 6th GNOBB Conference" class="portfolio-img w-full h-52 object-cover object-top rounded-xl mb-3" onerror="this.replaceWith(createImgFallback('Us in 6th GNOBB Conference.jpg'))" />
+            <span class="text-xs font-semibold text-sage-700">Team Session · 6th GNOBB</span>
+            <h4 class="font-bold text-charcoal text-sm mt-1">Co-Authors at Poster Hall</h4>
+          </div>
+
+          <div class="tilt-card bg-paper border border-sage-200 rounded-2xl p-4 flex flex-col">
+            <img src="images/Ankon_Era_Jobayer%5BFrom_Right%5D.jpg" alt="Ankon, Era, and Jobayer at poster booth" class="portfolio-img w-full h-52 object-cover object-top rounded-xl mb-3" onerror="this.replaceWith(createImgFallback('Ankon_Era_Jobayer[From_Right].jpg'))" />
+            <span class="text-xs font-semibold text-sage-700">Research Group · Expo</span>
+            <h4 class="font-bold text-charcoal text-sm mt-1">Phytochemical &amp; AMR Stall Team</h4>
+          </div>
+
+          <div class="tilt-card bg-paper border border-sage-200 rounded-2xl p-4 flex flex-col sm:col-span-2 lg:col-span-1">
+            <img src="images/We_3_Collegue_ERA_and_Jobayer.jpg" alt="With colleagues Era and Jobayer" class="portfolio-img w-full h-52 object-cover object-top rounded-xl mb-3" onerror="this.replaceWith(createImgFallback('We_3_Collegue_ERA_and_Jobayer.jpg'))" />
+            <span class="text-xs font-semibold text-sage-700">Collaboration · Field &amp; Poster</span>
+            <h4 class="font-bold text-charcoal text-sm mt-1">With Era &amp; Jobayer at Exhibition</h4>
           </div>
         </div>
       </div>
@@ -720,9 +721,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Left Column: Education, Language, Awards -->
         <div class="lg:col-span-5 space-y-6 reveal">
-          <!-- Education -->
           <div class="bg-white/80 border border-sage-200 rounded-2xl p-6">
             <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
               <i class="fa-solid fa-graduation-cap text-sage-600"></i> Education
@@ -749,7 +748,6 @@
             </div>
           </div>
 
-          <!-- Language Proficiency -->
           <div class="bg-white/80 border border-sage-200 rounded-2xl p-6">
             <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
               <i class="fa-solid fa-language text-sage-600"></i> Language Proficiency
@@ -781,7 +779,6 @@
             </div>
           </div>
 
-          <!-- Awards & Fellowships -->
           <div class="bg-white/80 border border-sage-200 rounded-2xl p-6">
             <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
               <i class="fa-solid fa-award text-sage-600"></i> Awards &amp; Fellowships
@@ -805,9 +802,7 @@
           </div>
         </div>
 
-        <!-- Right Column: Skills, Trainings, References -->
         <div class="lg:col-span-7 space-y-6 reveal">
-          <!-- Technical Skills -->
           <div class="bg-white/80 border border-sage-200 rounded-2xl p-6">
             <h3 class="text-lg font-bold text-charcoal mb-5 flex items-center gap-2">
               <i class="fa-solid fa-flask text-sage-600"></i> Technical Skills
@@ -861,7 +856,6 @@
             </div>
           </div>
 
-          <!-- Trainings & Certifications -->
           <div class="bg-white/80 border border-sage-200 rounded-2xl p-6">
             <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
               <i class="fa-solid fa-certificate text-sage-600"></i> Trainings &amp; Certifications
@@ -886,7 +880,6 @@
             </div>
           </div>
 
-          <!-- Academic References -->
           <div class="bg-white/80 border border-sage-200 rounded-2xl p-6">
             <h3 class="text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
               <i class="fa-solid fa-address-book text-sage-600"></i> Academic References
@@ -928,7 +921,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <!-- Direct Contact Info -->
         <div class="lg:col-span-5 space-y-4 reveal">
           <div class="p-4 rounded-xl bg-paper border border-sage-200 flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-lg bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
@@ -976,86 +968,46 @@
             </div>
           </div>
 
-          <!-- Profile Links (Editable URLs) -->
           <div class="flex flex-wrap gap-3 pt-2">
-            <a
-              href="https://www.linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2.5 rounded-xl bg-sage-700 text-paper text-sm font-medium hover:bg-sage-800 transition-colors flex items-center gap-2"
-            >
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-sage-700 text-paper text-sm font-medium hover:bg-sage-800 transition-colors flex items-center gap-2">
               <i class="fa-brands fa-linkedin"></i> LinkedIn
             </a>
-            <a
-              href="https://scholar.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-4 py-2.5 rounded-xl bg-paper border border-sage-400 text-sage-800 text-sm font-medium hover:bg-sage-100 transition-colors flex items-center gap-2"
-            >
+            <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-paper border border-sage-400 text-sage-800 text-sm font-medium hover:bg-sage-100 transition-colors flex items-center gap-2">
               <i class="fa-solid fa-graduation-cap"></i> Google Scholar
             </a>
           </div>
         </div>
 
-        <!-- Client-Side Contact Form -->
         <div class="lg:col-span-7 reveal" id="contact-form-wrapper">
           <form id="contact-form" class="bg-paper border border-sage-200 rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-1.5">Your Name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  placeholder="Dr. Jane Doe"
-                  class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500"
-                />
+                <input id="contact-name" type="text" required placeholder="Dr. Jane Doe" class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500" />
               </div>
               <div>
                 <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-1.5">Email Address</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  placeholder="jane.doe@university.edu"
-                  class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500"
-                />
+                <input id="contact-email" type="email" required placeholder="jane.doe@university.edu" class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500" />
               </div>
             </div>
 
             <div>
               <label for="contact-subject" class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-1.5">Affiliation / Subject</label>
-              <input
-                id="contact-subject"
-                type="text"
-                required
-                placeholder="PhD Inquiry / Research Collaboration"
-                class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500"
-              />
+              <input id="contact-subject" type="text" required placeholder="PhD Inquiry / Research Collaboration" class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500" />
             </div>
 
             <div>
               <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-sage-700 mb-1.5">Message</label>
-              <textarea
-                id="contact-message"
-                rows="5"
-                required
-                placeholder="Write your message here..."
-                class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500 resize-y"
-              ></textarea>
+              <textarea id="contact-message" rows="5" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-white text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage-500 resize-y"></textarea>
             </div>
 
-            <button
-              type="submit"
-              class="w-full sm:w-auto px-7 py-3 rounded-xl bg-sage-700 text-paper font-medium text-sm hover:bg-sage-800 transition-colors shadow-sm flex items-center justify-center gap-2"
-            >
+            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-sage-700 text-paper font-medium text-sm hover:bg-sage-800 transition-colors shadow-sm flex items-center justify-center gap-2">
               <i class="fa-regular fa-paper-plane"></i> Send Message
             </button>
 
-            <!-- Polite Confirmation State (replaces alert) -->
             <div id="form-feedback" class="hidden p-4 rounded-xl bg-sage-100 border border-sage-400 text-sage-900 text-sm">
               <i class="fa-solid fa-circle-check text-sage-700 mr-2"></i>
-              Thank you for reaching out! Your message has been recorded in this preview. For direct correspondence, please also email
+              Thank you for reaching out! For direct correspondence, please also email
               <a href="mailto:ankon1315@student.nstu.edu.bd" class="underline font-semibold">ankon1315@student.nstu.edu.bd</a>.
             </div>
           </form>
@@ -1084,36 +1036,69 @@
   <!-- ==================== EDIT TIPS MODAL ==================== -->
   <div id="edit-tips-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-charcoal/50 backdrop-blur-sm p-4">
     <div class="bg-paper border border-sage-300 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
-      <button
-        id="close-edit-tips"
-        type="button"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-sage-100 text-charcoal flex items-center justify-center"
-        aria-label="Close Edit Tips"
-      >
+      <button id="close-edit-tips" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-sage-100 text-charcoal flex items-center justify-center" aria-label="Close Edit Tips">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <h3 class="text-xl font-bold text-charcoal font-academic mb-3">How to Customize This Portfolio</h3>
+      <h3 class="text-xl font-bold text-charcoal font-academic mb-3">How to Manage Images</h3>
       <ul class="space-y-2.5 text-sm text-charcoal/85 list-disc pl-5 leading-relaxed">
-        <li><strong>Add Your Images:</strong> Search for <code>[Replace with</code> in the HTML code. Replace any dashed placeholder box with <code>&lt;img src="YOUR_IMAGE_URL" alt="..." class="w-full h-full object-cover rounded-xl" /&gt;</code>.</li>
-        <li><strong>Update Social Links:</strong> Search for <code>linkedin.com</code> and <code>scholar.google.com</code> in the Contact section and paste your exact profile URLs.</li>
-        <li><strong>Edit Text or Add Papers:</strong> All text is plain HTML inside clearly labeled sections (<code>Home</code>, <code>About</code>, <code>Research</code>, <code>Publications</code>, <code>CV</code>, <code>Contact</code>).</li>
-        <li><strong>Download PDF CV:</strong> Click <strong>Download / Print CV</strong> in the CV section to save a clean, print-formatted PDF version.</li>
+        <li>All images are linked from <code>images/</code> inside your GitHub repository root.</li>
+        <li>To add or remove a photo later, upload/delete it inside <code>images/</code> and update the matching <code>src</code> line in <code>index.html</code>.</li>
+        <li>Click any photo on the page to open it in full-screen lightbox view.</li>
+        <li>Click <strong>Download / Print CV</strong> to save a clean PDF copy.</li>
       </ul>
       <div class="mt-5 flex justify-end">
-        <button
-          id="close-edit-tips-btn"
-          type="button"
-          class="px-5 py-2 rounded-xl bg-sage-700 text-paper text-sm font-medium hover:bg-sage-800 transition-colors"
-        >
+        <button id="close-edit-tips-btn" type="button" class="px-5 py-2 rounded-xl bg-sage-700 text-paper text-sm font-medium hover:bg-sage-800 transition-colors">
           Got it
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== SCRIPTS: THREE.JS 3D DNA + INTERACTIVITY ==================== -->
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-charcoal/80 backdrop-blur-sm p-4">
+    <div class="max-w-4xl w-full relative">
+      <button id="close-lightbox" type="button" class="absolute -top-11 right-0 text-white hover:text-sage-200 text-2xl" aria-label="Close Image Preview">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-xl bg-paper shadow-2xl" />
+      <p id="lightbox-caption" class="text-center text-xs text-sage-100 mt-3"></p>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
   <script>
-    // 1. Mobile Navigation Toggle
+    function createImgFallback(filename) {
+      const div = document.createElement('div');
+      div.className = 'w-full h-56 flex flex-col items-center justify-center bg-sage-50 border border-dashed border-sage-400 rounded-xl p-4 text-center';
+      div.innerHTML = `<i class="fa-regular fa-image text-2xl text-sage-600 mb-2"></i><span class="text-xs font-medium text-sage-800">Image not found: images/${filename}</span>`;
+      return div;
+    }
+
+    // Lightbox for clicking images
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    document.querySelectorAll('.portfolio-img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      });
+    });
+
+    const hideLightbox = () => {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    };
+    document.getElementById('close-lightbox').addEventListener('click', hideLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) hideLightbox();
+    });
+
+    // Mobile Nav
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileMenuIcon = document.getElementById('mobile-menu-icon');
@@ -1130,7 +1115,7 @@
       });
     });
 
-    // 2. Edit Tips Modal
+    // Edit Tips Modal
     const editModal = document.getElementById('edit-tips-modal');
     const openEditTips = () => {
       editModal.classList.remove('hidden');
@@ -1151,7 +1136,7 @@
       if (e.target === editModal) closeEditTips();
     });
 
-    // 3. Research Accordion Expand/Collapse
+    // Accordions
     document.querySelectorAll('.accordion-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const content = btn.nextElementSibling;
@@ -1163,7 +1148,7 @@
       });
     });
 
-    // 4. Subtle 3D Tilt Hover Effect on Cards
+    // 3D Tilt
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -1176,15 +1161,12 @@
       });
     });
 
-    // 5. Scroll Reveal Animations & Active Nav Highlight
+    // Scroll Reveal & Active Nav
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
     }, { threshold: 0.1 });
-
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     const sections = document.querySelectorAll('section[id]');
@@ -1192,22 +1174,21 @@
     window.addEventListener('scroll', () => {
       let current = 'home';
       sections.forEach(sec => {
-        const top = sec.offsetTop - 120;
-        if (window.scrollY >= top) current = sec.getAttribute('id');
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
       });
       navLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
       });
     });
 
-    // 6. Client-Side Contact Form Handler
+    // Contact Form
     document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
       document.getElementById('form-feedback').classList.remove('hidden');
       e.target.reset();
     });
 
-    // 7. Three.js 3D Interactive DNA Double Helix & Molecular Network
+    // Three.js 3D DNA Double Helix
     function initDNA3D() {
       const container = document.getElementById('dna-canvas-container');
       if (!container || typeof THREE === 'undefined') return;
@@ -1222,12 +1203,10 @@
       container.appendChild(renderer.domElement);
 
       const helixGroup = new THREE.Group();
-      // Position helix subtly toward the right side on desktop
       helixGroup.position.x = window.innerWidth >= 1024 ? 7.5 : 0;
       helixGroup.rotation.z = 0.28;
       scene.add(helixGroup);
 
-      // Materials matching the muted sage academic palette
       const strandMatA = new THREE.MeshBasicMaterial({ color: 0x6E8878, transparent: true, opacity: 0.55 });
       const strandMatB = new THREE.MeshBasicMaterial({ color: 0xA8BDB0, transparent: true, opacity: 0.65 });
       const rungMat = new THREE.LineBasicMaterial({ color: 0x8BA495, transparent: true, opacity: 0.35 });
@@ -1240,7 +1219,6 @@
       for (let i = 0; i < pairs; i++) {
         const y = (i - pairs / 2) * heightStep;
         const angle = i * 0.42;
-
         const x1 = Math.cos(angle) * radius;
         const z1 = Math.sin(angle) * radius;
         const x2 = Math.cos(angle + Math.PI) * radius;
@@ -1258,11 +1236,9 @@
           new THREE.Vector3(x1, y, z1),
           new THREE.Vector3(x2, y, z2)
         ]);
-        const rung = new THREE.Line(lineGeo, rungMat);
-        helixGroup.add(rung);
+        helixGroup.add(new THREE.Line(lineGeo, rungMat));
       }
 
-      // Subtle floating genomic nodes background
       const particlesCount = 55;
       const particlePositions = new Float32Array(particlesCount * 3);
       for (let i = 0; i < particlesCount; i++) {
@@ -1272,24 +1248,15 @@
       }
       const particlesGeo = new THREE.BufferGeometry();
       particlesGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-      const particlesMat = new THREE.PointsMaterial({
-        color: 0x6E8878,
-        size: 0.18,
-        transparent: true,
-        opacity: 0.35
-      });
+      const particlesMat = new THREE.PointsMaterial({ color: 0x6E8878, size: 0.18, transparent: true, opacity: 0.35 });
       const particles = new THREE.Points(particlesGeo, particlesMat);
       scene.add(particles);
 
-      // Gentle mouse parallax
-      let mouseX = 0;
       let mouseY = 0;
       window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
         mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
       });
 
-      // Handle Resize
       window.addEventListener('resize', () => {
         camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
@@ -1297,7 +1264,6 @@
         helixGroup.position.x = window.innerWidth >= 1024 ? 7.5 : 0;
       });
 
-      // Animation Loop
       function animate() {
         requestAnimationFrame(animate);
         helixGroup.rotation.y += 0.0045;
